@@ -10,7 +10,7 @@ A publishable, standalone audit checklist for RAG (retrieval-augmented generatio
 |---|---|
 | [`checklist/rag-pipeline-audit-checklist.md`](checklist/rag-pipeline-audit-checklist.md) | The reusable audit artifact itself — 12 dimensions, each with a concrete "how to assess" method and a severity rubric. Usable standalone, on your own system, without reading anything else in this repo. |
 | [`audit/verba-audit-report.md`](audit/verba-audit-report.md) | The checklist applied to Verba at a pinned commit: 12 dimension-by-dimension findings, each with severity, file/line evidence, and a suggested fix. |
-| [`benchmark/`](benchmark/) | The real, reproducible retrieval benchmark backing the two quantitative findings (dense vs. hybrid vs. reranked), built by reusing [`ragbench`](../ragbench) (Project 1 of this portfolio) rather than writing new tooling. |
+| [`benchmark/`](benchmark/) | The real, reproducible retrieval benchmark backing the two quantitative findings (dense vs. hybrid vs. reranked), built by reusing [`ragbench`](https://github.com/HamzaOuadid/ragbench) (Project 1 of this portfolio) rather than writing new tooling. |
 
 ## Why Verba
 
@@ -39,10 +39,11 @@ Read the worked example:
 audit/verba-audit-report.md
 ```
 
-Reproduce the benchmark backing Dimensions 3 and 4 of the audit (requires the sibling [`ragbench`](../ragbench) repo, installed via `pip install -e .` from within it):
+Reproduce the benchmark backing Dimensions 3 and 4 of the audit (requires the sibling [`ragbench`](https://github.com/HamzaOuadid/ragbench) repo — clone it next to this one so the relative path below resolves, then `pip install -e .` from within it):
 
 ```bash
-# from inside the ragbench repo
+git clone https://github.com/HamzaOuadid/ragbench.git
+cd ragbench
 ragbench ingest fixtures/docs --out /tmp/verba_repl_idx \
   --chunk-size 250 --overlap 50 --model all-MiniLM-L6-v2
 
